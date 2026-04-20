@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}">
+<head>
+    <title>Edit Permission</title>
+</head>
+<body>
+    <div layout:fragment="page-title">Edit Permission</div>
+    <div layout:fragment="breadcrumb">
+        <li class="breadcrumb-item"><a th:href="@{/dashboard}">Home</a></li>
+        <li class="breadcrumb-item"><a th:href="@{/permissions}">Permission Management</a></li>
+        <li class="breadcrumb-item active">Edit Permission</li>
+    </div>
+
+    <div layout:fragment="content">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Permission Information</h5>
+                    </div>
+                    <form th:action="@{/permissions/edit/{id}(id=${permission.id})}" method="post" th:object="${permission}">
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Name</label>
+                                <input type="text" class="form-control" id="name" th:field="*{name}"
+                                       placeholder="Enter permission name" required>
+                                <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="text-danger"></div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="description" class="form-label">Description</label>
+                                <textarea class="form-control" id="description" th:field="*{description}"
+                                          rows="3" placeholder="Enter permission description"></textarea>
+                                <div th:if="${#fields.hasErrors('description')}" th:errors="*{description}" class="text-danger"></div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button type="submit" class="btn btn-primary">Update Permission</button>
+                            <a th:href="@{/permissions}" class="btn btn-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
